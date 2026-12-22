@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>History Scramble</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">HISTORY <span>SCRAMBLE</span></a>
+      <div id="roomBadge" class="room-badge hidden"></div>
+    </header>
+    <section id="welcome" class="screen active">
+      <div class="hero">
+        <p class="eyebrow">REAL-TIME CHRONOLOGY GAME</p>
+        <h1>Think fast.<br><em>Order history.</em></h1>
+        <p class="lede">Arrange the events from earliest to latest before the clock runs out.</p>
+      </div>
+      <div class="cards">
+        <form id="createForm" class="panel">
+          <span class="step">01</span>
+          <h2>Create a game</h2>
+          <label>Player name<input id="createName" maxlength="16" autocomplete="nickname" placeholder="Your name"></label>
+          <button class="primary" type="submit">Create game <b>→</b></button>
+        </form>
+        <form id="joinForm" class="panel">
+          <span class="step">02</span>
+          <h2>Join a game</h2>
+          <label>Player name<input id="joinName" maxlength="16" autocomplete="nickname" placeholder="Your name"></label>
+          <label>Room code<input id="roomCode" maxlength="5" autocomplete="off" placeholder="XXXXX"></label>
+          <button class="primary" type="submit">Join game <b>→</b></button>
+        </form>
+      </div>
+      <p id="welcomeError" class="error"></p>
+    </section>
+
+    <section id="lobby" class="screen">
+      <div class="lobby-grid">
+        <div>
+          <p class="eyebrow">GAME ROOM</p>
+          <h1 class="room-code" id="lobbyCode"></h1>
+          <p class="muted">Share this code with the other players.</p>
+          <div id="players" class="players"></div>
+        </div>
+        <aside id="settings" class="panel settings">
+          <h2>Game settings</h2>
+          <label>Max players<select id="maxPlayers"><option>2</option><option>3</option><option selected>4</option></select></label>
+          <label>Difficulty<select id="difficulty"><option value="mixed">Mixed</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+          <label>Time limit<select id="timeLimit"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option></select></label>
+          <label>Rounds<select id="rounds"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+          <button id="startButton" class="primary" type="button">Start game <b>→</b></button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-head">
+        <div><p class="eyebrow" id="roundLabel">ROUND 1</p><h2 id="gameStatus">Get ready</h2></div>
+        <div id="timer" class="timer">--</div>
+      </div>
+      <div id="cardList" class="card-list"></div>
+      <button id="submitButton" class="primary submit" type="button">Submit order <b>→</b></button>
+      <p id="gameError" class="error"></p>
+    </section>
+
+    <section id="results" class="screen">
+      <p class="eyebrow" id="resultsRound">RESULTS</p>
+      <h1 id="resultsTitle">Round complete</h1>
+      <div id="resultRows" class="result-rows"></div>
+      <div class="actions">
+        <button id="nextButton" class="primary" type="button">Next round <b>→</b></button>
+        <button id="againButton" class="secondary hidden" type="button">Play again</button>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
